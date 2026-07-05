@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Room Booking System</title>
+    <style>
+        /* --- Modern Setup & Palette --- */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --bg-color: #f8fafc;
+            --card-color: #ffffff;
+            --text-color: #0f172a;
+            --text-muted: #64748b;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-light: #eef2ff;
+            --success: #10b981;
+            --success-bg: #ecfdf5;
+            --error: #ef4444;
+            --error-bg: #fef2f2;
+            --border: #e2e8f0;
+            --radius: 16px;
+            --radius-sm: 8px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05), 0 0 0 1px rgb(0 0 0 / 0.02);
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 3rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        header {
+            margin-bottom: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--text-color);
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* --- Modern Side-by-Side Dashboard Layout --- */
+        .content-stack {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (min-width: 850px) {
+            .content-stack {
+                grid-template-columns: 420px 1fr;
+            }
+        }
+
+        /* --- Modern Cards Layout --- */
+        .card {
+            background: var(--card-color);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .card-heading {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* --- Polished Form Elements --- */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text-color);
+            background-color: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        /* Input specific aesthetics */
+        input[type="date"], input[type="time"] {
+            color: var(--text-color);
+            cursor: pointer;
+        }
+
+        .btn {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.85rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 0.75rem;
+            box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* --- Modern Table UI --- */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: #ffffff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-color);
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #fafafa;
+        }
+
+        .time-block {
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 0.35rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        .status-badge {
+            background-color: var(--success-bg);
+            color: var(--success);
+            font-weight: 600;
+            font-size: 0.75rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-delete {
+            background: transparent;
+            border: none;
+            color: var(--error);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.4rem 0.75rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .btn-delete:hover {
+            background-color: var(--error-bg);
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 3.5rem 2rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- Elegant Push Toast Notifications --- */
+        .toast-box {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .toast {
+            min-width: 320px;
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius-sm);
+            background: #ffffff;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-left: 4px solid var(--primary);
+            display: flex;
+            align-items: center;
+            animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transition: opacity 0.3s ease;
+        }
+
+        .toast.success { 
+            border-left-color: var(--success); 
+            color: #064e3b;
+            background: #f0fdf4;
+        }
+        .toast.error { 
+            border-left-color: var(--error); 
+            color: #7f1d1d;
+            background: #fef2f2;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(1rem) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Meeting Room Booking</h1>
+            <p>View room availability and schedule operations seamlessly.</p>
+        </header>
+
+        <div class="content-stack">
+            <div class="card">
+                <div class="card-heading">New Reservation</div>
+                <form id="bookingForm" onsubmit="addBooking(event)">
+                    <div class="form-group">
+                        <label for="bookingDate">Select Date</label>
+                        <input type="date" id="bookingDate" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startTime">Start Time</label>
+                            <input type="time" id="startTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="endTime">End Time</label>
+                            <input type="time" id="endTime" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="meetingTitle">Meeting Title</label>
+                        <input type="text" id="meetingTitle" placeholder="e.g., Project Sync" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="organizerName">Organizer Name</label>
+                        <input type="text" id="organizerName" placeholder="e.g., Alex Mercer" required>
+                    </div>
+
+                    <button type="submit" class="btn">Book Room</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-heading">Schedule Log for Selected Date</div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time Block</th>
+                                <th>Meeting Title</th>
+                                <th>Organizer</th>
+                                <th>Status</th>
+                                <th style="text-align: right;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-box" id="toastBox"></div>
+
+    <script>
+        // Clean, production-ready state architecture (No placeholder cache)
+        let bookings = [];
+
+        // System Startup
+        document.addEventListener("DOMContentLoaded", () => {
+            // Default input date picker to today's date context
+            document.getElementById('bookingDate').value = new Date().toISOString().split('T')[0];
+            renderBookings();
+        });
+
+        // Re-render schedule if the user changes the calendar date field picker
+        document.getElementById('bookingDate').addEventListener('change', renderBookings);
+
+        function renderBookings() {
+            const tbody = document.getElementById("bookingsTableBody");
+            const selectedDate = document.getElementById('bookingDate').value;
+            
+            tbody.innerHTML = "";
+
+            // Filter schedule events specifically by selected operational day view configuration 
+            const filteredBookings = bookings.filter(b => b.date === selectedDate);
+
+            // Sort chronically early to late
+            filteredBookings.sort((a, b) => a.startTime.localeCompare(b.startTime));
+
+            if (filteredBookings.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5"><div class="no-data">No meetings booked for this date.</div></td></tr>`;
+                return;
+            }
+
+            filteredBookings.forEach(item => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><span class="time-block">${item.startTime} - ${item.endTime}</span></td>
+                    <td style="font-weight: 500;">${escapeHTML(item.title)}</td>
+                    <td style="color: var(--text-muted);">${escapeHTML(item.organizer)}</td>
+                    <td><span class="status-badge">Confirmed</span></td>
+                    <td style="text-align: right;">
+                        <button class="btn-delete" onclick="deleteBooking('${item.id}')">Remove</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function addBooking(event) {
+            event.preventDefault();
+
+            const date = document.getElementById("bookingDate").value;
+            const startTime = document.getElementById("startTime").value;
+            const endTime = document.getElementById("endTime").value;
+            const title = document.getElementById("meetingTitle").value.trim();
+            const organizer = document.getElementById("organizerName").value.trim();
+
+            // Run Form Validations Rule Engines Checks
+            const errorMessage = validateBooking(startTime, endTime);
+            if (errorMessage) {
+                showToast(errorMessage, "error");
+                return;
+            }
+
+            // Verify Schedule Collisions 
+            if (checkOverlap(date, startTime, endTime)) {
+                showToast("Time slot overlaps with an existing booking.", "error");
+                return;
+            }
+
+            // Create New Registry Item Data Structure Model 
+            const newEntry = {
+                id: Date.now().toString(),
+                date,
+                startTime,
+                endTime,
+                title,
+                organizer
+            };
+
+            bookings.push(newEntry);
+            renderBookings();
+
+            // Reset only inputs text form text parameters values
+            document.getElementById("meetingTitle").value = "";
+            document.getElementById("organizerName").value = "";
+            document.getElementById("startTime").value = "";
+            document.getElementById("endTime").value = "";
+
+            showToast("Booking successfully created!", "success");
+        }
+
+        function validateBooking(start, end) {
+            if (start >= end) {
+                return "End time must be after the start time.";
+            }
+            return null;
+        }
+
+        function checkOverlap(date, newStart, newEnd) {
+            return bookings.some(b => {
+                if (b.date !== date) return false;
+                // Standard collision check formula pattern condition
+                return (newStart < b.endTime && newEnd > b.startTime);
+            });
+        }
+
+        function deleteBooking(id) {
+            bookings = bookings.filter(b => b.id !== id);
+            renderBookings();
+            showToast("Booking removed successfully.", "success");
+        }
+
+        function showToast(message, type) {
+            const box = document.getElementById("toastBox");
+            const element = document.createElement("div");
+            element.className = `toast ${type}`;
+            element.innerText = message;
+            
+            box.appendChild(element);
+
+            setTimeout(() => {
+                element.style.opacity = "0";
+                setTimeout(() => element.remove(), 300);
+            }, 3000);
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag] || tag));
+        }
+    </script>
+</body>
+</html>
